@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Заказ металла от компании Anikeich">
+    <title>Anikeich - Заказ металла</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='24' font-size='24'>А</text></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='24' font-size='24'>А</text></svg>">
+    <style>
+/* Критические стили: страница отображается даже при таймауте загрузки style.css */
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#fff;color:#000;line-height:1.6;padding-bottom:80px;overflow-x:hidden;}
+.brand-banner{max-width:600px;margin:12px auto 16px;}
+.brand-banner-inner{border:2px solid #000;padding:18px 14px 0;background:#fff;}
+.brand-logo-text{font-family:'Segoe Script',cursive;font-size:52px;font-weight:700;text-align:center;color:#000;}
+.brand-banner-logo-only .brand-logo-text{padding:14px 0;}
+.brand-banner-logo-only .brand-banner-inner{border:none;padding:12px 14px;}
+.delivery-tagline,.aluminum-tagline{text-align:center;font-size:13px;color:#333;margin:12px 0 0;padding:0 8px;}
+.contact-block{text-align:center;margin-top:14px;padding-top:12px;border-top:1px solid #ddd;}
+.contact-phone{display:block;font-size:20px;font-weight:700;color:#000;text-decoration:none;}
+.contact-email{display:block;font-size:15px;color:#000;text-decoration:none;}
+.contact-address,.contact-hours{font-size:14px;color:#444;}
+.float-actions{position:fixed;bottom:76px;right:0;z-index:100;display:flex;flex-direction:column;gap:8px;align-items:flex-end;padding-right:8px;}
+.float-btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 16px;border-radius:50px;font-size:14px;font-weight:700;color:#fff;border:2px solid #000;text-decoration:none;}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:2px solid #000;display:flex;justify-content:space-around;padding:10px 0;z-index:1000;}
+.nav-btn{background:#fff;border:2px solid #000;border-radius:10px;color:#000;font-size:16px;padding:10px 16px;cursor:pointer;flex:1;font-weight:800;}
+.nav-btn.active{background:#000;color:#fff;}
+.nav-badge{display:inline-block;min-width:20px;height:20px;line-height:20px;padding:0 6px;margin-left:4px;font-size:12px;font-weight:700;background:#000;color:#fff;border-radius:10px;}
+.nav-badge.hidden{display:none;}
+.screen{display:none;padding:20px;max-width:600px;margin:16px auto 0;overflow-x:hidden;}
+.screen.active{display:block;}
+h1{font-size:24px;margin-bottom:20px;text-align:center;text-transform:uppercase;font-weight:900;}
+.catalog-header{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+.catalog-search{width:100%;padding:12px 14px;font-size:16px;border:2px solid #000;border-radius:8px;}
+.catalog-list{display:flex;flex-direction:column;gap:15px;}
+.btn{width:100%;padding:15px;font-size:18px;font-weight:bold;border:2px solid #000;border-radius:10px;cursor:pointer;margin-top:10px;}
+.btn-primary{background:#000;color:#fff;}
+.btn-danger{background:#fff;color:#000;}
+.basket-list{margin-bottom:20px;}
+.basket-total{padding:20px;border-radius:12px;text-align:center;font-size:20px;margin-bottom:20px;border:2px solid #000;}
+.empty-message{text-align:center;color:#666;padding:40px 20px;}
+.order-form{display:flex;flex-direction:column;gap:20px;}
+.form-group label{font-size:16px;font-weight:bold;}
+.form-group input{padding:15px;border:1px solid #000;border-radius:8px;font-size:16px;width:100%;}
+.hidden{display:none;}
+@media (max-width:480px){.brand-logo-text{font-size:44px;}.screen{padding:15px;}}
+</style>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#ffffff">
+</head>
+<body>
+    <header class="brand-banner brand-banner-logo-only">
+        <div class="brand-banner-inner">
+            <h1 class="brand-logo-text">Аникеич</h1>
+            <p class="delivery-tagline">Срочная доставка металла. Доставка по городу — 1000 ₽. Доставку и разгрузку можно оформить при заказе.</p>
+            <p class="aluminum-tagline">Также поставляем алюминий: трубы круглые, лист, прокат. Уточняйте по телефону.</p>
+            <div class="contact-block">
+                <a href="tel:+79776276497" class="contact-phone">8 977 627-64-97</a>
+                <a href="mailto:anikeich91@mail.ru" class="contact-email">anikeich91@mail.ru</a>
+                <p class="contact-address">г. Калязин, Тверская область, ул. Рыбацкая, 2</p>
+                <a href="https://yandex.ru/maps/org/anikeich/50472525656/" target="_blank" rel="noopener" class="contact-map">Как проехать — Яндекс Карты</a>
+                <p class="contact-hours">Пн–Пт: 8:30–18:30 · Сб: 8:30–14:00 · Вс: выходной</p>
+                <a href="https://max.ru/u/f9LHodD0cOK2VmATEcdUwLWmzMnZeIKyAWvblPaf_DaRbO9SA57P_bdrcFk" target="_blank" rel="noopener" class="contact-max">Написать в MAX</a>
+                <a href="https://t.me/Anikeich_studio" target="_blank" rel="noopener" class="contact-telegram">Наш канал в Telegram</a>
+                <a href="https://vk.ru/anikeich69" target="_blank" rel="noopener" class="contact-vk">Мы ВКонтакте</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="float-actions">
+        <a href="https://max.ru/u/f9LHodD0cOK2VmATEcdUwLWmzMnZeIKyAWvblPaf_DaRbO9SA57P_bdrcFk" target="_blank" rel="noopener" class="float-btn float-btn-max" title="Написать в MAX">MAX</a>
+        <a href="https://wa.me/79776276497" target="_blank" rel="noopener" class="float-btn float-btn-wa" title="Написать в WhatsApp">WhatsApp</a>
+        <a href="https://t.me/Anikeich_studio" target="_blank" rel="noopener" class="float-btn float-btn-tg" title="Наш канал в Telegram">Telegram</a>
+        <a href="https://vk.ru/anikeich69" target="_blank" rel="noopener" class="float-btn float-btn-vk" title="Мы ВКонтакте">VK</a>
+    </div>
+
+    <nav class="nav">
+        <button class="nav-btn active" data-screen="catalog">Каталог</button>
+        <button class="nav-btn" data-screen="basket">Корзина<span id="basket-badge" class="nav-badge hidden">0</span></button>
+        <button class="nav-btn" data-screen="order">Форма клиента</button>
+    </nav>
+
+    <div id="catalog" class="screen active">
+        <div class="catalog-header">
+            <button id="catalog-back" class="btn btn-secondary hidden" type="button">Назад</button>
+            <h1 id="catalog-title">Каталог стали</h1>
+        </div>
+        <div class="catalog-search-wrap">
+            <input type="search" id="catalog-search" class="catalog-search" placeholder="Поиск по каталогу" autocomplete="off">
+        </div>
+        <div id="catalog-list" class="catalog-list"></div>
+    </div>
+
+    <div id="basket" class="screen">
+        <h1>Корзина</h1>
+        <div id="basket-list" class="basket-list">
+            <p class="empty-message">Корзина пуста</p>
+        </div>
+        <div id="basket-total" class="basket-total">
+            <strong>Итого: <span id="total-amount">0</span> ₽</strong>
+        </div>
+        <button id="clear-basket" class="btn btn-danger">Очистить корзину</button>
+    </div>
+
+    <div id="order" class="screen">
+        <h1>Форма клиента</h1>
+        <form id="order-form" class="order-form">
+            <div class="form-group">
+                <label for="customer-name">Имя *</label>
+                <input type="text" id="customer-name" name="name" required placeholder="Введите ваше имя" autocomplete="name">
+            </div>
+            <div class="form-group">
+                <label for="customer-phone">Телефон *</label>
+                <input type="tel" id="customer-phone" name="phone" required placeholder="Введите ваш телефон" autocomplete="tel">
+            </div>
+            <div class="form-group">
+                <label for="customer-email">Email для подтверждения заказа</label>
+                <input type="email" id="customer-email" name="email" placeholder="Пришлём письмо с деталями заказа (необязательно)" autocomplete="email">
+            </div>
+            <div class="delivery-block form-group">
+                <label class="delivery-checkbox-label">
+                    <input type="checkbox" id="delivery-needed" name="delivery" class="delivery-checkbox">
+                    <span>Доставка по городу — 1000 ₽</span>
+                </label>
+                <div id="delivery-details" class="delivery-details hidden">
+                    <p class="delivery-in-city-note">Доставка по городу: 1000 ₽</p>
+                    <label for="delivery-address">Куда доставить? Адрес *</label>
+                    <div class="delivery-address-wrap">
+                        <input type="text" id="delivery-address" name="delivery_address" placeholder="Начните вводить адрес" autocomplete="street-address">
+                        <div id="delivery-address-suggestions" class="delivery-address-suggestions hidden"></div>
+                    </div>
+                    <label class="unloading-checkbox-label">
+                        <input type="checkbox" id="unloading-needed" name="unloading" class="delivery-checkbox">
+                        <span>Нужна ли разгрузка?</span>
+                    </label>
+                    <p class="unloading-hint">При большом заказе металла разгрузка может понадобиться — уточним по телефону.</p>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="order-comment">Комментарий к заказу</label>
+                <input type="text" id="order-comment" name="comment" placeholder="Например: позвонить за час, подъезд со двора" autocomplete="off">
+            </div>
+            <div class="form-group payment-block">
+                <span class="payment-block-label" aria-hidden="true">Как оплатить? *</span>
+                <div class="payment-options">
+                    <label class="payment-option"><input type="radio" name="payment" value="cash" class="payment-radio"> Наличными при получении</label>
+                    <label class="payment-option"><input type="radio" name="payment" value="card" class="payment-radio"> Картой при получении</label>
+                    <label class="payment-option"><input type="radio" name="payment" value="invoice" class="payment-radio"> По счёту (банковский перевод)</label>
+                    <label class="payment-option"><input type="radio" name="payment" value="qr" class="payment-radio"> По QR-коду</label>
+                </div>
+                <div id="payment-qr-block" class="payment-qr-block hidden">
+                    <p class="payment-qr-caption">Отсканируйте QR-код для оплаты</p>
+                    <img id="payment-qr-form-img" class="payment-qr-form-img" alt="QR для оплаты">
+                </div>
+            </div>
+            <div id="order-summary" class="order-summary">
+                <p class="order-summary-goods">Товары: <span id="order-goods-total">0</span> ₽</p>
+                <p id="order-summary-delivery" class="order-summary-delivery hidden">Доставка: <span id="order-delivery-total">0</span> ₽</p>
+                <p class="order-summary-total"><strong>Итого: <span id="order-total">0</span> ₽</strong></p>
+            </div>
+            <button type="submit" class="btn btn-primary">Отправить заказ</button>
+        </form>
+        <div id="order-success" class="order-success hidden">
+            <h2>Заказ принят.</h2>
+            <p>Сумма: <span id="order-success-total">0</span> ₽</p>
+            <p class="order-success-pay-options">Оплатить можно: по QR-коду (Т-Банк / Сбербанк), картой при получении, наличными или по счёту.</p>
+            <div id="order-success-qr" class="order-success-qr hidden">
+                <p class="order-success-qr-caption">Перевести через Т-Банк или Сбербанк</p>
+                <img id="order-success-qr-img" class="order-success-qr-img" alt="QR для оплаты">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            function initNav() {
+                document.querySelectorAll('.nav-btn').forEach(function(btn) {
+                    btn.addEventListener('click', function() {
+                        var id = this.getAttribute('data-screen');
+                        if (!id) return;
+                        document.querySelectorAll('.nav-btn').forEach(function(b) { b.classList.remove('active'); });
+                        document.querySelectorAll('.screen').forEach(function(s) { s.classList.remove('active'); });
+                        this.classList.add('active');
+                        var el = document.getElementById(id);
+                        if (el) el.classList.add('active');
+                    });
+                });
+            }
+            if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initNav);
+            else initNav();
+        })();
+    </script>
+    <script src="./app-full.js" id="app-js-script" async></script>
+    <script>
+        (function() {
+            var appScript = document.getElementById('app-js-script');
+            if (appScript) {
+                appScript.onerror = function() {
+                    var retry = function() {
+                        var s = document.createElement('script');
+                        s.src = './app-full.js?t=' + Date.now();
+                        s.onload = function() { location.reload(); };
+                        s.onerror = function() {
+                            var msg = document.createElement('div');
+                            msg.style.cssText = 'position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;border:2px solid #000;padding:20px;max-width:340px;text-align:center;z-index:9999;box-shadow:0 4px 20px rgba(0,0,0,0.2);';
+                            msg.innerHTML = '<p style="margin:0 0 12px;">app.js не загрузился.</p><p style="margin:0 0 12px;font-size:14px;">Добавьте в конец адреса: <strong>/Anikeich-app/</strong> и нажмите Enter. Либо нажмите <strong>F12</strong> → вкладка <strong>Console</strong>.</p><button onclick="location.reload()" style="padding:8px 16px;cursor:pointer;">Обновить страницу</button>';
+                            document.body.appendChild(msg);
+                        };
+                        document.body.appendChild(s);
+                    };
+                    setTimeout(retry, 500);
+                };
+            }
+            window.addEventListener('load', function() {
+                setTimeout(function() {
+                    if (!window.__anikeichReady) {
+                        var msg = document.createElement('div');
+                        msg.style.cssText = 'position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;border:2px solid #000;padding:20px;max-width:320px;text-align:center;z-index:9999;box-shadow:0 4px 20px rgba(0,0,0,0.2);';
+                        msg.innerHTML = '<p style="margin:0 0 12px;">Экраны и кнопки загрузились не полностью.</p><p style="margin:0 0 12px;font-size:14px;">Добавьте в конец адреса в браузере: <strong>/Anikeich-app/</strong> и нажмите Enter.<br>Либо нажмите <strong>F12</strong> → вкладка <strong>Console</strong> и посмотрите ошибки.</p><button onclick="location.reload()" style="padding:8px 16px;cursor:pointer;">Обновить страницу</button>';
+                        document.body.appendChild(msg);
+                    }
+                }, 6000);
+            });
+        })();
+    </script>
+    <!-- Сайт как обычный сайт — без PWA. Чтобы снова включить установку как приложение, раскомментируйте блок ниже и загрузите sw.js -->
+    <!--
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js').then(function(reg) { console.log('SW registered'); }).catch(function() {});
+            });
+        }
+    </script>
+    -->
+</body>
+</html>
